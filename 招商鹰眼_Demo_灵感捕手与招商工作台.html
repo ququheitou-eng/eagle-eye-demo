@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>招商鹰眼 Demo｜灵感捕手与招商工作台</title>
+  <style>
+    :root{
+      --bg:#f5f6fa;--card:#fff;--ink:#151821;--muted:#667085;--line:#e6e8ef;
+      --jd:#d73732;--xhs:#ff2442;--tb:#ff5000;--green:#19a15f;--blue:#2f6fed;
+      --shadow:0 18px 42px rgba(20,28,48,.08);--radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 8% 5%,rgba(215,55,50,.08),transparent 25%),radial-gradient(circle at 92% 8%,rgba(47,111,237,.1),transparent 30%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink)}
+    button{font:inherit;cursor:pointer}
+    .page{max-width:1500px;margin:0 auto;padding:26px}
+    .hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:20px}
+    .hero h1{font-size:clamp(34px,4vw,56px);line-height:1.05;letter-spacing:-.045em;margin:0 0 12px}
+    .hero p{margin:0;color:var(--muted);font-size:18px;line-height:1.75;max-width:900px}
+    .tag{display:inline-flex;border-radius:999px;background:#fff0ef;color:var(--jd);font-weight:900;padding:8px 12px;margin-bottom:14px}
+    .hero-kpi{display:grid;grid-template-columns:repeat(3,110px);gap:10px}
+    .kpi{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+    .kpi b{display:block;font-size:25px}.kpi span{color:var(--muted);font-size:12px}
+    .section{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:18px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .section-head h2{margin:0;font-size:24px}.badge{border-radius:999px;background:#fff0ef;color:var(--jd);font-size:12px;font-weight:900;padding:7px 10px;white-space:nowrap}
+
+    .phones{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .phone-wrap{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+    .phone{border:10px solid #151821;border-radius:34px;background:#151821;box-shadow:var(--shadow);overflow:hidden}
+    .phone-screen{height:690px;background:#fff;border-radius:24px;overflow:hidden}
+    .status{height:30px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;font-weight:800}
+    .notch{width:86px;height:17px;border-radius:999px;background:#05060a;margin:0 auto}
+    .phone-note{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px}
+    .phone-note h3{margin:0 0 10px;font-size:20px}.phone-note p{margin:0;color:var(--muted);line-height:1.7}
+    .phone-note ul{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.7}
+
+    .xhs-top{padding:10px 12px 8px;border-bottom:1px solid #f0f0f0}
+    .xhs-tabs{display:flex;justify-content:center;gap:24px;font-size:15px;font-weight:800}.xhs-tabs span.active{color:#111;position:relative}.xhs-tabs span.active:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:20px;height:3px;border-radius:999px;background:var(--xhs)}
+    .xhs-search{margin-top:12px;background:#f5f5f5;border-radius:999px;padding:8px 12px;color:#999;font-size:13px}
+    .xhs-feed{padding:10px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .xhs-card{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+    .xhs-card img{width:100%;height:150px;object-fit:cover;display:block}.xhs-body{padding:8px}.xhs-title{font-size:13px;font-weight:800;line-height:1.35;margin-bottom:7px}.xhs-meta{display:flex;align-items:center;justify-content:space-between;color:#999;font-size:11px}.xhs-avatar{display:inline-block;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#ffd1d9,#ffe7ba);vertical-align:middle;margin-right:4px}
+    .xhs-action{width:100%;margin-top:8px;border:0;background:var(--xhs);color:#fff;border-radius:999px;padding:8px;font-size:12px;font-weight:900}
+
+    .tb-top{background:linear-gradient(90deg,#ff7a00,#ff4200);padding:10px 12px;color:#fff}
+    .tb-search{height:36px;border-radius:999px;background:#fff;color:#999;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:700}
+    .tb-filter{display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #f0f0f0;overflow:auto}.tb-filter span{white-space:nowrap;background:#f7f7f7;border-radius:999px;padding:7px 10px;color:#555;font-size:12px}.tb-filter span.active{background:#fff1e8;color:var(--tb);font-weight:900}
+    .tb-list{padding:10px;background:#f5f5f5;display:grid;gap:10px}.tb-item{display:grid;grid-template-columns:112px 1fr;gap:10px;background:#fff;border-radius:14px;padding:10px}.tb-item img{width:112px;height:112px;object-fit:cover;border-radius:12px}.tb-title{font-weight:800;font-size:13px;line-height:1.35}.tb-desc{color:#888;font-size:12px;margin:6px 0}.tb-price{color:var(--tb);font-size:20px;font-weight:900}.tb-tags{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0}.tb-tags span{background:#fff1e8;color:#a14000;border-radius:999px;font-size:10px;padding:3px 6px}.tb-action{border:0;background:var(--tb);color:#fff;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;float:right}
+
+    .workbench{display:grid;grid-template-columns:260px 1fr 390px;gap:18px;align-items:start}
+    .sidebar,.main-card,.right-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .sidebar{padding:14px;position:sticky;top:16px}.side-title{font-weight:900;margin:6px 0 12px}.metric{border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}.metric b{display:block;font-size:24px}.metric span{color:var(--muted);font-size:13px}
+    .queue{display:grid;gap:8px;margin-top:12px}.queue button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px;text-align:left}.queue button.active{border-color:var(--jd);box-shadow:0 0 0 4px rgba(215,55,50,.08)}
+    .main-card{padding:18px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.flow-step{border:1px solid var(--line);border-radius:15px;padding:12px}.flow-step.active{border-color:var(--jd);background:#fffafa}.flow-step b{display:block;margin-bottom:5px}.flow-step span{color:var(--muted);font-size:12px;line-height:1.4}
+    .selection{display:grid;grid-template-columns:330px 1fr;gap:16px}.product-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}.product-card img{width:100%;height:280px;object-fit:cover}.product-info{padding:14px}.product-info h3{margin:0 0 8px}.product-info p{margin:0;color:var(--muted);line-height:1.6}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.reject,.accept{border:0;border-radius:14px;padding:13px;font-weight:900}.reject{background:#f1f3f7;color:var(--muted)}.accept{background:var(--jd);color:#fff}
+    .analysis{display:grid;gap:10px}.analysis-box{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fafbfe}.analysis-box b{display:block;margin-bottom:6px}.analysis-box span{color:var(--muted);font-size:13px;line-height:1.5}
+    .reason-pop{display:none;margin-top:14px;border:1px solid #ffd0cc;background:#fff7f6;border-radius:16px;padding:14px}.reason-pop.show{display:block}.reason-title{font-weight:900;margin-bottom:10px}.reasons{display:flex;gap:8px;flex-wrap:wrap}.reasons button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-weight:800}.reasons button.selected{background:var(--jd);border-color:var(--jd);color:#fff}.mini-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ghost{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-weight:900;color:var(--muted)}
+    .right-card{padding:18px;position:sticky;top:16px}.score{font-size:58px;line-height:1;font-weight:900;color:var(--jd);margin-bottom:8px}.merchant{display:none}.merchant.show{display:block}.profile{display:grid;gap:9px;margin-top:12px}.row{display:flex;justify-content:space-between;gap:12px;background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--muted);font-size:13px}.row b{color:var(--ink);text-align:right}.contact{background:#fff0ef;color:#9f1d18;border-radius:14px;padding:12px;font-weight:900;line-height:1.7;margin-top:10px}.schedule{margin-top:12px;display:grid;gap:8px}.task{border-left:4px solid var(--jd);background:#fafbfe;border-radius:12px;padding:10px}.task b{display:block}.task span{color:var(--muted);font-size:12px}
+    .funnel{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.stage{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;min-height:112px}.stage b{display:block;font-size:26px;margin-bottom:4px}.stage span{display:block;font-weight:900;margin-bottom:8px}.stage small{color:var(--muted);line-height:1.45}.stage.hot{border-color:var(--jd);background:#fffafa}.follow-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}.follow-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}.follow-card b{display:block;margin-bottom:8px}.follow-card p{margin:0;color:var(--muted);line-height:1.55;font-size:13px}.model-feedback{margin-top:14px;border-radius:16px;background:#f0f9f4;border:1px solid #bfe8ce;padding:14px;color:#166534;font-weight:900;line-height:1.6}
+    @media(max-width:1200px){.phones,.workbench,.phone-wrap,.selection{grid-template-columns:1fr}.hero{display:block}.hero-kpi{margin-top:16px}.right-card,.sidebar{position:static}}@media(max-width:760px){.page{padding:14px}.flow{grid-template-columns:1fr 1fr}.hero-kpi{grid-template-columns:1fr}.phones{gap:12px}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div>
+      <div class="tag">招商鹰眼 Demo｜01 灵感捕手 + 招商工作台</div>
+      <h1>从采销日常刷小红书/淘宝，到生成可跟进的招商任务</h1>
+      <p>聚焦“宠物雨衣”单一品类。第一部分展示采销真实会看到的小红书和淘宝手机端入口；第二部分展示招商鹰眼工作台如何把收藏/加购沉淀为待确认卡片、商家画像、联系方式和任务排期。</p>
+    </div>
+    <div class="hero-kpi">
+      <div class="kpi"><b>2</b><span>前台来源</span></div>
+      <div class="kpi"><b>4步</b><span>选品闭环</span></div>
+      <div class="kpi"><b>1类目</b><span>宠物雨衣</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>第一部分：采销手机端真实入口</h2>
+      <span class="badge">小红书收藏 / 淘宝购物车</span>
+    </div>
+    <div class="phones">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="status"><span>11:41</span><div class="notch"></div><span>5G 82%</span></div>
+            <div class="xhs-top">
+              <div class="xhs-tabs"><span>关注</span><span class="active">发现</span><span>附近</span></div>
+              <div class="xhs-search">搜索：雨天遛狗 宠物雨衣</div>
+            </div>
+            <div class="xhs-feed">
+              <div class="xhs-card">
+                <img src="assets/pet-raincoat-clear.png" alt="小红书透明宠物雨衣笔记">
+                <div class="xhs-body">
+                  <div class="xhs-title">下雨天遛狗终于不崩溃！透明小雨衣好可爱</div>
+                  <div class="xhs-meta"><span><i class="xhs-avatar"></i>养狗生活研究所</span><span>♥ 1.2万</span></div>
+                  <button class="xhs-action collect-btn">收藏到「招商鹰眼」</button>
+                </div>
+              </div>
+              <div class="xhs-card">
+                <img src="assets/pet-raincoat-yellow.png" alt="小红书反光宠物雨衣笔记">
+                <div class="xhs-body">
+                  <div class="xhs-title">夜间遛狗安全感拉满，反光条雨衣实测</div>
+                  <div class="xhs-meta"><span><i class="xhs-avatar"></i>柯基饭团妈</span><span>♥ 8200</span></div>
+                  <button class="xhs-action collect-btn">收藏到「招商鹰眼」</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-note">
+          <h3>小红书：灵感收藏</h3>
+          <p>采销不需要打开新系统。看到趋势笔记后收藏到指定收藏夹，鹰眼读取图文、互动、关键词、商品线索。</p>
+          <ul><li>输入动作：收藏笔记</li><li>系统读取：图、标题、互动、标签</li><li>输出：待确认商品卡片</li></ul>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="status"><span>11:42</span><div class="notch"></div><span>5G 76%</span></div>
+            <div class="tb-top"><div class="tb-search">宠物雨衣 狗狗雨衣 透明 防水</div></div>
+            <div class="tb-filter"><span class="active">综合</span><span>销量</span><span>价格</span><span>天猫</span><span>包邮</span></div>
+            <div class="tb-list">
+              <div class="tb-item">
+                <img src="assets/pet-raincoat-clear.png" alt="淘宝透明宠物雨衣商品">
+                <div>
+                  <div class="tb-title">狗狗雨衣透明防水小型犬泰迪比熊宠物雨披</div>
+                  <div class="tb-desc">已售3000+ · 回头客高 · 雨天遛狗</div>
+                  <div class="tb-tags"><span>透明帽檐</span><span>高颜值</span><span>防水防脏</span></div>
+                  <div><span class="tb-price">¥39.9</span><button class="tb-action collect-btn">加购物车</button></div>
+                </div>
+              </div>
+              <div class="tb-item">
+                <img src="assets/pet-raincoat-yellow.png" alt="淘宝黄色宠物雨衣商品">
+                <div>
+                  <div class="tb-title">中小型犬雨衣带帽反光条宠物外出防水斗篷</div>
+                  <div class="tb-desc">加购8000+ · 夜间遛狗 · 牵引孔设计</div>
+                  <div class="tb-tags"><span>反光条</span><span>牵引孔</span><span>雨季热卖</span></div>
+                  <div><span class="tb-price">¥49.0</span><button class="tb-action collect-btn">加购物车</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-note">
+          <h3>淘宝：购物车/收藏夹</h3>
+          <p>采销把商品加入指定购物车或收藏夹。鹰眼读取商品主图、价格、店铺、销量、卖点，并与京东供给库比对。</p>
+          <ul><li>输入动作：加购/收藏商品</li><li>系统读取：商详、价格、销量、店铺</li><li>输出：待确认选品池</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>第二部分：招商工作台可交互设计</h2>
+      <span class="badge">待确认 → 理由反馈 → 商家画像 → 任务排期</span>
+    </div>
+    <div class="workbench">
+      <aside class="sidebar">
+        <div class="side-title">宠物雨衣选品池</div>
+        <div class="metric"><b id="pendingNum">12</b><span>待确认商品</span></div>
+        <div class="metric"><b id="yesNum">0</b><span>已确认值得招</span></div>
+        <div class="metric"><b>3</b><span>趋势类目分组</span></div>
+        <div class="queue">
+          <button class="active">透明颜值款 · 5个</button>
+          <button>夜间反光款 · 4个</button>
+          <button>雨靴套装 · 3个</button>
+        </div>
+      </aside>
+
+      <section class="main-card">
+        <div class="flow">
+          <div class="flow-step active"><b>1 待确认卡片</b><span>系统从收藏夹/购物车同步。</span></div>
+          <div class="flow-step" id="flow2"><b>2 Yes/No</b><span>采销快速判断是否值得招。</span></div>
+          <div class="flow-step" id="flow3"><b>3 理由反馈</b><span>样式新颖、价格优势、趋势强。</span></div>
+          <div class="flow-step" id="flow4"><b>4 招商任务</b><span>生成商家画像和排期。</span></div>
+        </div>
+
+        <div class="selection">
+          <div class="product-card">
+            <img src="assets/pet-raincoat-clear.png" alt="待确认宠物雨衣">
+            <div class="product-info">
+              <h3>透明蓝边宠物雨衣</h3>
+              <p>来源：小红书收藏 + 淘宝购物车。站外信号强，主图颜值明显，价格带 ¥39-59。</p>
+              <div class="actions">
+                <button class="reject" id="rejectBtn">No 不合适</button>
+                <button class="accept" id="acceptBtn">Yes 值得招</button>
+              </div>
+              <button class="ghost" id="resetChoiceBtn" style="width:100%;margin-top:10px">撤回选择 / 重新判断</button>
+            </div>
+          </div>
+          <div>
+            <div class="analysis">
+              <div class="analysis-box"><b>系统识别</b><span>宠物雨衣 / 狗狗雨衣 / 透明防水 / 雨天遛狗场景。</span></div>
+              <div class="analysis-box"><b>京东供给判断</b><span>现有供给以基础功能款为主，缺少高颜值透明款和场景化表达。</span></div>
+              <div class="analysis-box"><b>初步建议</b><span>建议进入待招池，优先寻找站外有销量和内容热度的商家。</span></div>
+            </div>
+            <div class="reason-pop" id="reasonPop">
+              <div class="reason-title">选择这个商品值得招的理由</div>
+              <div class="reasons">
+                <button>样式新颖</button><button>价格有优势</button><button>站外趋势强</button><button>功能场景明确</button><button>京东缺类似款</button>
+              </div>
+              <div class="mini-actions">
+                <button class="ghost" id="editReasonBtn">修改理由</button>
+                <button class="accept" id="generateBtn">生成商家画像</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-card">
+        <h3 style="margin:0 0 8px">当前机会评分</h3>
+        <div class="score">91</div>
+        <p style="color:var(--muted);line-height:1.65;margin:0 0 12px">透明宠物雨衣：站外热度高，京东供给偏基础款，适合雨季首店验证。</p>
+        <div class="merchant" id="merchant">
+          <h3 style="margin:16px 0 8px">商家画像</h3>
+          <div class="profile">
+            <div class="row"><span>公司名称</span><b>杭州汪星雨具旗舰店</b></div>
+            <div class="row"><span>主力商品</span><b>透明宠物雨衣 / 宠物雨靴</b></div>
+            <div class="row"><span>全网销售规模</span><b>月销 3000+，内容互动 1.2万+</b></div>
+            <div class="row"><span>选品理由</span><b>样式新颖 / 京东缺类似款</b></div>
+          </div>
+          <div class="contact">企查查联系人：李经理 · 138****6721<br>建议触达：宠物雨衣雨季首店验证计划</div>
+          <div class="schedule">
+            <div class="task"><b>D1 建联</b><span>发送首店邀约和京东缺口截图</span></div>
+            <div class="task"><b>D3 样品确认</b><span>确认 2-3 个核心 SKU 和价格带</span></div>
+            <div class="task"><b>D7 首店排期</b><span>进入 POP 入驻和雨季搜索承接计划</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="section" style="margin:18px 0 0;padding:18px">
+      <div class="section-head">
+        <h2>招商进展仪表盘</h2>
+        <span class="badge">漏斗跟进 / 自动提醒 / 结果反哺</span>
+      </div>
+      <div class="funnel">
+        <div class="stage hot"><b id="stageTodo">6</b><span>待招</span><small>已确认值得招商，等待建联</small></div>
+        <div class="stage"><b id="stageContact">3</b><span>待建联</span><small>已匹配联系方式，待首次触达</small></div>
+        <div class="stage"><b>2</b><span>已建联</span><small>商家已回复，等待资料</small></div>
+        <div class="stage"><b>1</b><span>谈判中</span><small>价格、模式、首批 SKU 确认中</small></div>
+        <div class="stage"><b>1</b><span>入驻中</span><small>资质、合同、店铺流程推进中</small></div>
+        <div class="stage"><b>0</b><span>已完成</span><small>已开店或已完成首批上架</small></div>
+        <div class="stage"><b>1</b><span>暂缓</span><small>商家意愿弱或季节窗口错过</small></div>
+      </div>
+      <div class="follow-grid">
+        <div class="follow-card">
+          <b>今日跟进提醒</b>
+          <p>14:00 触达杭州汪星雨具旗舰店；发送宠物雨衣雨季首店验证计划。</p>
+        </div>
+        <div class="follow-card">
+          <b>下一步动作</b>
+          <p>确认 2-3 个核心 SKU、价格带、是否支持 POP 首店和小批量试销。</p>
+        </div>
+        <div class="follow-card">
+          <b>自动记录</b>
+          <p>系统记录触达时间、商家回复、暂缓原因、入驻结果，形成招商漏斗。</p>
+        </div>
+      </div>
+      <div class="model-feedback" id="modelFeedback">模型反哺：采销选择“样式新颖 + 京东缺类似款”后，该类特征权重上升；后续相似宠物雨衣会被优先推荐。</div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const collectBtns = document.querySelectorAll('.collect-btn');
+  const pendingNum = document.getElementById('pendingNum');
+  const yesNum = document.getElementById('yesNum');
+  const flow2 = document.getElementById('flow2');
+  const flow3 = document.getElementById('flow3');
+  const flow4 = document.getElementById('flow4');
+  const reasonPop = document.getElementById('reasonPop');
+  const merchant = document.getElementById('merchant');
+  const stageTodo = document.getElementById('stageTodo');
+  const stageContact = document.getElementById('stageContact');
+  const reasonButtons = document.querySelectorAll('.reasons button');
+  const modelFeedback = document.getElementById('modelFeedback');
+  let accepted = false;
+  let generated = false;
+  collectBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = btn.textContent.includes('购物车') ? '已加入鹰眼同步' : '已收藏到鹰眼';
+      btn.style.background = '#19a15f';
+      flow2.classList.add('active');
+    });
+  });
+  document.getElementById('acceptBtn').addEventListener('click', () => {
+    accepted = true;
+    reasonPop.classList.add('show');
+    flow2.classList.add('active');
+    flow3.classList.add('active');
+    yesNum.textContent = '1';
+    pendingNum.textContent = '11';
+  });
+  document.getElementById('rejectBtn').addEventListener('click', () => {
+    accepted = false;
+    generated = false;
+    pendingNum.textContent = '11';
+    yesNum.textContent = '0';
+    flow2.classList.add('active');
+    flow3.classList.remove('active');
+    flow4.classList.remove('active');
+    reasonPop.classList.remove('show');
+    merchant.classList.remove('show');
+    reasonButtons.forEach(btn => btn.classList.remove('selected'));
+    stageTodo.textContent = '6';
+    stageContact.textContent = '3';
+    modelFeedback.textContent = '模型反哺：等待采销确认理由后，系统会把招商结果沉淀为下一轮推荐特征。';
+  });
+  reasonButtons.forEach(btn => {
+    btn.addEventListener('click', () => btn.classList.toggle('selected'));
+  });
+  document.getElementById('editReasonBtn').addEventListener('click', () => {
+    reasonButtons.forEach(btn => btn.classList.remove('selected'));
+    flow4.classList.remove('active');
+    merchant.classList.remove('show');
+    generated = false;
+    stageTodo.textContent = '6';
+    stageContact.textContent = '3';
+    modelFeedback.textContent = '模型反哺：你正在修改理由，修改后会覆盖本次训练标签。';
+  });
+  document.getElementById('generateBtn').addEventListener('click', () => {
+    generated = true;
+    accepted = true;
+    merchant.classList.add('show');
+    flow4.classList.add('active');
+    yesNum.textContent = '1';
+    pendingNum.textContent = '11';
+    stageTodo.textContent = '7';
+    stageContact.textContent = '4';
+    const selected = [...reasonButtons].filter(btn => btn.classList.contains('selected')).map(btn => btn.textContent).join(' + ') || '样式新颖 + 京东缺类似款';
+    modelFeedback.textContent = `模型反哺：本次确认理由为“${selected}”，系统会提升相似宠物雨衣在后续趋势小报中的推荐权重，并记录后续招商结果。`;
+  });
+  document.getElementById('resetChoiceBtn').addEventListener('click', () => {
+    accepted = false;
+    generated = false;
+    pendingNum.textContent = '12';
+    yesNum.textContent = '0';
+    flow2.classList.remove('active');
+    flow3.classList.remove('active');
+    flow4.classList.remove('active');
+    reasonPop.classList.remove('show');
+    merchant.classList.remove('show');
+    reasonButtons.forEach(btn => btn.classList.remove('selected'));
+    stageTodo.textContent = '6';
+    stageContact.textContent = '3';
+    modelFeedback.textContent = '模型反哺：已撤回本次判断，系统不会记录本次选择。';
+  });
+</script>
+</body>
+</html>
